@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Your Burrito Bowl Calories Swing So Much From Visit to Visit</title>
+<meta name="description" content="Portion size, not the menu board, is why the same bowl can land hundreds of calories apart. Here is how to spot the biggest swings.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65;margin:0;background:#fdf6ef;color:#33261a}
+main{max-width:760px;margin:0 auto;padding:40px 20px 56px}
+.card{background:#fff;border:1px solid #f0dfca;border-radius:16px;padding:28px;box-shadow:0 8px 30px rgba(90,50,20,.07)}
+h1{line-height:1.2;font-size:2rem} h2{margin-top:1.6em}
+.formula{background:#fdf0dd;border-left:4px solid #d9822b;padding:14px 16px;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0} th,td{border:1px solid #ecd9bf;padding:9px;text-align:left}
+label{display:block;margin:14px 0 6px;font-weight:600}
+input{width:100%;box-sizing:border-box;padding:11px;border:1px solid #e0c69e;border-radius:8px;font-size:1rem}
+button{margin-top:18px;background:#b45f14;color:#fff;border:0;padding:12px 20px;border-radius:9px;font-size:1rem;cursor:pointer}
+#result{margin-top:18px;font-weight:700}
+a{color:#b45f14} footer{margin-top:28px;color:#77644f;font-size:.92rem}
+</style>
+</head>
+<body>
+<main><article class="card">
+<h1>Why Your Burrito Bowl Calories Swing So Much From Visit to Visit</h1>
+<p>Order the "same" bowl twice and the total can still land a few hundred calories apart. The menu board did not change — the scoops did. Understanding which ingredients swing the most helps you estimate your meal honestly instead of trusting one fixed number.</p>
+<h2>The swing comes from portion size</h2>
+<p class="formula"><strong>Real total = standard serving × how full the scoop actually was</strong></p>
+<p>Nutrition tables assume a standard serving. A heaped scoop of rice or an extra ladle of beans quietly multiplies that line item, and the effect adds up across five or six ingredients.</p>
+<table>
+<tr><th>Ingredient type</th><th>Why it swings</th><th>How to steady it</th></tr>
+<tr><td>Rice and beans</td><td>Big scoops, easy to heap</td><td>Ask for a light scoop or half portion</td></tr>
+<tr><td>Cheese and sour cream</td><td>Small volume, dense calories</td><td>Ask for light, or pick one of the two</td></tr>
+<tr><td>Guacamole</td><td>Generous spoonfuls vary a lot</td><td>Ask for it on the side</td></tr>
+<tr><td>Meat</td><td>Serving size varies by who is scooping</td><td>Standard portion; double only on purpose</td></tr>
+<tr><td>Lettuce and salsa</td><td>Low density, barely moves the total</td><td>Add freely for volume</td></tr>
+</table>
+<h2>A quick reality check</h2>
+<p>Suppose your bowl's listed ingredients add up to 700 calories at standard servings. If the rice, beans and cheese each came in about 25% heavier than standard, and together they made up 400 of those calories, the real total is closer to 800. That is not a rounding error — it is a snack's worth of difference.</p>
+<label for="listed">Listed total for your bowl (calories)</label>
+<input id="listed" type="number" min="0" step="10" value="700">
+<label for="extra">Extra portion percentage on the heavy items (%)</label>
+<input id="extra" type="number" min="0" max="100" step="5" value="15">
+<button type="button" onclick="estimate()">Estimate the real range</button>
+<p id="result" aria-live="polite"></p>
+<h2>Three habits that keep the estimate honest</h2>
+<ul>
+<li><strong>Decide the heavy items first:</strong> rice, beans, cheese and guacamole set the total; everything else is fine-tuning.</li>
+<li><strong>Use "light" and "on the side":</strong> both turn a guess into a portion you can see.</li>
+<li><strong>Track a range, not a point:</strong> logging 750–850 is more truthful than pretending it was exactly 700.</li>
+</ul>
+<p>To build your bowl ingredient by ingredient and see where the total lands, you can <a href="https://chipotlecalorie.com/">check meal calories</a> before you order and adjust the heavy items first.</p>
+<footer>Independent educational guide, not affiliated with Chipotle Mexican Grill. Nutrition values change; confirm current figures with the restaurant's official nutrition information.</footer>
+</article></main>
+<script>
+function estimate(){
+  var listed=parseFloat(document.getElementById('listed').value);
+  var extra=parseFloat(document.getElementById('extra').value);
+  var r=document.getElementById('result');
+  if(isNaN(listed)||isNaN(extra)||listed<0||extra<0){r.textContent='Please enter a listed total and an extra percentage of zero or more.';return;}
+  var high=Math.round(listed*(1+extra/100));
+  r.textContent='A realistic range for that bowl is about '+Math.round(listed)+' to '+high+' calories.';
+}
+</script>
+</body>
+</html>
